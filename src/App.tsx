@@ -39,8 +39,10 @@ export default function App() {
 
   return (
     <div className="min-h-dvh bg-stone-50 text-stone-900">
-      <header className="bg-ox px-4 pt-[max(env(safe-area-inset-top),12px)] pb-3 text-white print:hidden">
-        <h1 className="mx-auto max-w-3xl text-xl font-bold">คำนวณซื้อของก่อสร้าง</h1>
+      <header className="border-b-4 border-gold bg-stone-900 px-4 pt-[max(env(safe-area-inset-top),12px)] pb-3 text-white print:hidden">
+        <h1 className="mx-auto max-w-3xl text-xl font-bold">
+          คำนวณซื้อของ<span className="text-gold">ก่อสร้าง</span>
+        </h1>
       </header>
       <main className="mx-auto max-w-3xl px-3 py-4">
         {page === 'job' && <JobPage s={s} toast={toast} />}

@@ -9,7 +9,7 @@ import { uid, type AppState } from '../store/storage'
 export function SavedJobs({ s, go, toast }: { s: AppState; go: (page: string) => void; toast: (m: string) => void }) {
   const r = useMemo(() => mergeRules(s.rules), [s.rules])
   const [confirm, setConfirm] = useState<string | null>(null)
-  if (!s.jobs.length) return <p className="rounded-xl bg-stone-100 p-4 text-stone-600">ยังไม่มีงานที่บันทึก กดปุ่ม "บันทึก" ในหน้างานเพื่อเก็บไว้เปิดแก้ภายหลัง</p>
+  if (!s.jobs.length) return <p className="rounded-2xl bg-stone-100 p-4 text-stone-600">ยังไม่มีงานที่บันทึก กดปุ่ม "บันทึก" ในหน้างานเพื่อเก็บไว้เปิดแก้ภายหลัง</p>
   return (
     <ul className="space-y-3">
       {s.jobs.map((j) => {
@@ -28,7 +28,7 @@ export function SavedJobs({ s, go, toast }: { s: AppState; go: (page: string) =>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
-                className="min-h-12 rounded-lg bg-ox px-4 font-semibold text-white"
+                className="min-h-12 rounded-xl bg-stone-900 px-4 font-semibold text-white"
                 onClick={() => {
                   s.setDraft(structuredClone(j))
                   go('job')
@@ -37,7 +37,7 @@ export function SavedJobs({ s, go, toast }: { s: AppState; go: (page: string) =>
                 เปิดแก้
               </button>
               <button
-                className="min-h-12 rounded-lg border border-stone-300 px-4 font-semibold"
+                className="min-h-12 rounded-xl border border-stone-300 px-4 font-semibold"
                 onClick={() => {
                   s.setDraft({ ...structuredClone(j), id: uid(), name: `${j.name} (สำเนา)`, updated: Date.now() })
                   go('job')
@@ -48,7 +48,7 @@ export function SavedJobs({ s, go, toast }: { s: AppState; go: (page: string) =>
               </button>
               {confirm === j.id ? (
                 <button
-                  className="min-h-12 rounded-lg bg-red-700 px-4 font-semibold text-white"
+                  className="min-h-12 rounded-xl bg-red-700 px-4 font-semibold text-white"
                   onClick={() => {
                     s.setJobs((js) => js.filter((x) => x.id !== j.id))
                     setConfirm(null)
@@ -57,7 +57,7 @@ export function SavedJobs({ s, go, toast }: { s: AppState; go: (page: string) =>
                   ยืนยันลบ
                 </button>
               ) : (
-                <button className="min-h-12 rounded-lg px-4 font-semibold text-stone-600" onClick={() => setConfirm(j.id)}>
+                <button className="min-h-12 rounded-xl px-4 font-semibold text-stone-600" onClick={() => setConfirm(j.id)}>
                   ลบ
                 </button>
               )}

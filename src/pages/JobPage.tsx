@@ -70,14 +70,14 @@ export function JobPage({ s, toast }: { s: AppState; toast: (m: string) => void 
           <span className="mb-1 block">ชื่องาน / ลูกค้า</span>
           <input
             ref={nameRef}
-            className="min-h-12 w-full rounded-lg border border-stone-300 bg-white px-3 text-lg outline-none focus:ring-3 focus:ring-hi"
+            className="min-h-12 w-full rounded-xl border border-stone-300 bg-white px-3 text-lg outline-none focus:ring-3 focus:ring-gold"
             value={draft.name}
             placeholder="เช่น บ้านคุณสมชาย"
             onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
           />
         </label>
         <button
-          className="min-h-12 rounded-lg border border-stone-300 bg-white px-3 font-semibold"
+          className="min-h-12 rounded-xl border border-stone-300 bg-white px-3 font-semibold"
           onClick={() => {
             const j = newJob()
             setDraft(j)
@@ -96,7 +96,7 @@ export function JobPage({ s, toast }: { s: AppState; toast: (m: string) => void 
               {e.topic && (
                 <header className="flex items-center gap-2">
                   <button className="flex min-h-12 flex-1 items-center gap-3 text-left" aria-expanded={open} onClick={() => setOpenId(open ? null : e.id)}>
-                    <span className="grid size-12 place-items-center rounded-xl bg-ox text-white">
+                    <span className="grid size-12 place-items-center rounded-2xl bg-hi text-ox">
                       <TopicIcon id={e.topic} className="size-7" />
                     </span>
                     <span>
@@ -107,12 +107,12 @@ export function JobPage({ s, toast }: { s: AppState; toast: (m: string) => void 
                     </span>
                   </button>
                   {open && (
-                    <button className="min-h-12 rounded-lg px-3 text-sm font-semibold text-stone-600" onClick={() => setEntry({ ...e, topic: null })}>
+                    <button className="min-h-12 rounded-xl px-3 text-sm font-semibold text-stone-600" onClick={() => setEntry({ ...e, topic: null })}>
                       เปลี่ยนหัวข้อ
                     </button>
                   )}
                   {draft.entries.length > 1 && (
-                    <button className="min-h-12 min-w-12 rounded-lg text-xl text-stone-500" aria-label="ลบหัวข้อนี้" onClick={() => delEntry(e.id)}>
+                    <button className="min-h-12 min-w-12 rounded-xl text-xl text-stone-500" aria-label="ลบหัวข้อนี้" onClick={() => delEntry(e.id)}>
                       ×
                     </button>
                   )}
@@ -158,8 +158,8 @@ export function JobPage({ s, toast }: { s: AppState; toast: (m: string) => void 
         <div className="fixed inset-0 z-30 grid place-items-center bg-black/40 p-4 print:hidden" role="dialog" aria-label="ข้อความส่ง LINE">
           <div className="w-full max-w-md rounded-2xl bg-white p-4">
             <p className="mb-2 font-semibold">กดค้างที่ข้อความแล้วเลือกคัดลอก</p>
-            <textarea className="h-72 w-full rounded-lg border border-stone-300 p-2" readOnly value={copyText} onFocus={(e) => e.target.select()} autoFocus />
-            <button className="mt-2 min-h-12 w-full rounded-lg bg-stone-800 font-semibold text-white" onClick={() => setCopyText(null)}>
+            <textarea className="h-72 w-full rounded-xl border border-stone-300 p-2" readOnly value={copyText} onFocus={(e) => e.target.select()} autoFocus />
+            <button className="mt-2 min-h-12 w-full rounded-xl bg-stone-800 font-semibold text-white" onClick={() => setCopyText(null)}>
               ปิด
             </button>
           </div>
@@ -172,13 +172,13 @@ export function JobPage({ s, toast }: { s: AppState; toast: (m: string) => void 
             <span className="block text-xs text-stone-500">{rows.length} รายการ • รวม</span>
             <b className="text-xl">{money(sum)} บาท</b>
           </button>
-          <button className="min-h-12 rounded-lg bg-[#06c755] px-3 font-bold text-white" onClick={copy} disabled={!rows.length}>
+          <button className="min-h-12 rounded-xl bg-[#06c755] px-3 font-bold text-white" onClick={copy} disabled={!rows.length}>
             ส่ง LINE
           </button>
-          <button className="min-h-12 rounded-lg border border-stone-300 px-3 font-semibold" onClick={() => window.print()} disabled={!rows.length}>
+          <button className="min-h-12 rounded-xl border border-stone-300 px-3 font-semibold" onClick={() => window.print()} disabled={!rows.length}>
             PDF
           </button>
-          <button className="min-h-12 rounded-lg bg-ox px-3 font-semibold text-white" onClick={save}>
+          <button className="min-h-12 rounded-xl bg-stone-900 px-3 font-semibold text-white" onClick={save}>
             บันทึก
           </button>
         </div>

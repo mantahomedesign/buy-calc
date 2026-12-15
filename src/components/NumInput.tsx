@@ -29,7 +29,7 @@ export function NumInput({
   return (
     <label className={`block text-sm text-stone-600 ${className}`}>
       <span className={hideLabel ? "sr-only" : "block mb-1"}>{label}</span>
-      <span className="flex items-center rounded-lg border border-stone-300 bg-white focus-within:ring-3 focus-within:ring-hi">
+      <span className="flex items-center rounded-xl border border-stone-300 bg-white focus-within:ring-3 focus-within:ring-gold">
         <input
           type="text"
           inputMode="decimal"

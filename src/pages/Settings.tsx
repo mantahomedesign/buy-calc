@@ -39,7 +39,7 @@ export function Settings({ s, toast }: { s: AppState; toast: (m: string) => void
               )
             })}
           </div>
-          <button className="mt-3 min-h-12 rounded-lg border border-stone-300 px-4 font-semibold" onClick={() => resetGroup(g)} disabled={!changed(g)}>
+          <button className="mt-3 min-h-12 rounded-xl border border-stone-300 px-4 font-semibold" onClick={() => resetGroup(g)} disabled={!changed(g)}>
             คืนค่าตั้งต้นหมวดนี้
           </button>
         </details>
@@ -65,7 +65,7 @@ export function Settings({ s, toast }: { s: AppState; toast: (m: string) => void
 
       {confirmAll ? (
         <button
-          className="min-h-12 w-full rounded-lg bg-red-700 font-semibold text-white"
+          className="min-h-12 w-full rounded-xl bg-red-700 font-semibold text-white"
           onClick={() => {
             s.setRules({})
             setConfirmAll(false)
@@ -75,7 +75,7 @@ export function Settings({ s, toast }: { s: AppState; toast: (m: string) => void
           ยืนยันคืนค่าตั้งต้นทุกหมวด
         </button>
       ) : (
-        <button className="min-h-12 w-full rounded-lg border border-stone-300 font-semibold" onClick={() => setConfirmAll(true)}>
+        <button className="min-h-12 w-full rounded-xl border border-stone-300 font-semibold" onClick={() => setConfirmAll(true)}>
           คืนค่าตั้งต้นทั้งหมด
         </button>
       )}

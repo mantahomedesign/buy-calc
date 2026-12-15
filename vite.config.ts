@@ -17,8 +17,8 @@ export default defineConfig({
         short_name: 'ซื้อของ',
         description: 'คำนวณรายการซื้อวัสดุก่อสร้างหน้างาน ปัดเป็นหน่วยที่ร้านขาย',
         lang: 'th',
-        theme_color: '#a3402a',
-        background_color: '#fafaf9',
+        theme_color: '#1d1b18',
+        background_color: '#f5f4f1',
         display: 'standalone',
         start_url: '.',
         icons: [

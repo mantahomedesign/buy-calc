@@ -17,11 +17,13 @@ export function TopicGrid({ onPick, current }: { onPick: (t: TopicId) => void; c
           key={t.id}
           role="listitem"
           onClick={() => onPick(t.id)}
-          className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border-2 px-1 py-2 text-center text-[15px] leading-tight font-semibold ${
-            current === t.id ? 'border-ox bg-ox text-white' : 'border-stone-200 bg-white text-stone-800 active:bg-stone-100'
+          className={`flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 px-1 py-2 text-center text-[15px] leading-tight font-semibold ${
+            current === t.id ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-200 bg-white text-stone-800 active:bg-stone-100'
           }`}
         >
-          <TopicIcon id={t.id} className="size-9" />
+          <span className={`grid size-14 place-items-center rounded-full ${current === t.id ? 'bg-gold text-white' : 'bg-hi text-ox'}`}>
+            <TopicIcon id={t.id} className="size-9" />
+          </span>
           {t.name}
           {!isSupported(t.id) && <span className="text-xs font-normal opacity-70">เร็วๆ นี้</span>}
         </button>
@@ -38,17 +40,17 @@ function AreaRow({ p, idx, onChange, onDel, r, canDel }: { p: AreaPiece; idx: nu
   const set = (k: keyof AreaPiece) => (v: number | undefined) => onChange({ ...p, [k]: v })
   const v = pieceValue(p, r)
   return (
-    <div className="rounded-xl bg-stone-100 p-3">
+    <div className="rounded-2xl bg-stone-100 p-3">
       <div className="mb-2 flex items-center gap-2">
         <input
-          className="min-h-12 flex-1 rounded-lg border border-stone-300 bg-white px-3 font-semibold outline-none focus:ring-3 focus:ring-hi"
+          className="min-h-12 flex-1 rounded-xl border border-stone-300 bg-white px-3 font-semibold outline-none focus:ring-3 focus:ring-gold"
           value={p.label ?? ''}
           placeholder={`พื้นที่ ${idx + 1}`}
           aria-label="ชื่อพื้นที่"
           onChange={(e) => onChange({ ...p, label: e.target.value })}
         />
         {canDel && (
-          <button className="min-h-12 min-w-12 rounded-lg border border-stone-300 bg-white text-xl" aria-label="ลบพื้นที่นี้" onClick={onDel}>
+          <button className="min-h-12 min-w-12 rounded-xl border border-stone-300 bg-white text-xl" aria-label="ลบพื้นที่นี้" onClick={onDel}>
             ×
           </button>
         )}
@@ -114,7 +116,7 @@ export function EntryEditor({ e, onChange, r, setLast }: { e: Entry; onChange: (
               key={s.id}
               onClick={() => setSite(s.id)}
               aria-pressed={e.site === s.id}
-              className={`min-h-12 rounded-full border-2 px-4 text-[15px] font-semibold ${e.site === s.id ? 'border-ox bg-ox text-white' : 'border-stone-300 bg-white'}`}
+              className={`min-h-12 rounded-full border-2 px-4 text-[15px] font-semibold ${e.site === s.id ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white'}`}
             >
               {s.name}
             </button>
@@ -126,7 +128,7 @@ export function EntryEditor({ e, onChange, r, setLast }: { e: Entry; onChange: (
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-semibold">พื้นที่</h3>
           {t.modes.length > 1 && (
-            <div className="flex rounded-lg border border-stone-300 bg-white p-0.5">
+            <div className="flex rounded-xl border border-stone-300 bg-white p-0.5">
               {t.modes.map((m) => (
                 <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m} className={`min-h-11 rounded-md px-3 text-sm font-semibold ${mode === m ? 'bg-stone-800 text-white' : ''}`}>
                   {MODE_LABEL[m]}
@@ -149,7 +151,7 @@ export function EntryEditor({ e, onChange, r, setLast }: { e: Entry; onChange: (
           ))}
         </div>
         <div className="mt-2 flex items-center justify-between gap-2">
-          <button className="min-h-12 rounded-lg border-2 border-dashed border-stone-400 px-4 font-semibold" onClick={() => onChange({ ...e, areas: [...areas, { id: uid(), mode }] })}>
+          <button className="min-h-12 rounded-xl border-2 border-dashed border-stone-400 px-4 font-semibold" onClick={() => onChange({ ...e, areas: [...areas, { id: uid(), mode }] })}>
             + เพิ่มพื้นที่
           </button>
           <p className="text-right">
@@ -165,7 +167,7 @@ export function EntryEditor({ e, onChange, r, setLast }: { e: Entry; onChange: (
               <NumInput key={o.key} label={o.label} value={typeof e.opts[o.key] === 'number' ? (e.opts[o.key] as number) : undefined} placeholder={String(opts[o.key])} onChange={(v) => setOpt(o.key, v)} />
             ) : o.kind === 'check' ? (
               <label key={o.key} className="col-span-2 flex min-h-12 items-center gap-3 text-[15px]">
-                <input type="checkbox" className="size-6 accent-ox" checked={opts[o.key] !== false} onChange={(ev) => setOpt(o.key, ev.target.checked)} />
+                <input type="checkbox" className="size-6 accent-stone-900" checked={opts[o.key] !== false} onChange={(ev) => setOpt(o.key, ev.target.checked)} />
                 {o.label}
               </label>
             ) : (
@@ -177,7 +179,7 @@ export function EntryEditor({ e, onChange, r, setLast }: { e: Entry; onChange: (
                       key={c.v}
                       onClick={() => setOpt(o.key, c.v)}
                       aria-pressed={opts[o.key] === c.v}
-                      className={`min-h-12 min-w-20 rounded-lg border-2 px-3 font-semibold ${opts[o.key] === c.v ? 'border-ox bg-ox text-white' : 'border-stone-300 bg-white'}`}
+                      className={`min-h-12 min-w-20 rounded-xl border-2 px-3 font-semibold ${opts[o.key] === c.v ? 'border-stone-900 bg-stone-900 text-white' : 'border-stone-300 bg-white'}`}
                     >
                       {c.label}
                     </button>

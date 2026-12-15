@@ -8,7 +8,7 @@ const COLS = 'sm:grid sm:grid-cols-[minmax(0,1fr)_6.5rem_5.5rem_4rem_7.5rem_6rem
 
 export function ResultTable({ rows, total, onPrice }: { rows: Row[]; total: number; onPrice: (mat: string, v: number | undefined) => void }) {
   const [open, setOpen] = useState<string | null>(null)
-  if (!rows.length) return <p className="rounded-xl bg-stone-100 p-4 text-stone-600">กรอกพื้นที่แล้วรายการของจะขึ้นที่นี่ทันที</p>
+  if (!rows.length) return <p className="rounded-2xl bg-stone-100 p-4 text-stone-600">กรอกพื้นที่แล้วรายการของจะขึ้นที่นี่ทันที</p>
   return (
     <div>
       <div className={`hidden border-b border-stone-300 pb-2 text-sm text-stone-500 ${COLS}`}>
@@ -60,7 +60,7 @@ export function ResultTable({ rows, total, onPrice }: { rows: Row[]; total: numb
                 </div>
                 <span className="hidden text-right font-semibold sm:block">{money(r.amount)}</span>
               </div>
-              {isOpen && <p className="mt-2 rounded-lg bg-hi/40 p-3 text-[15px] leading-relaxed text-stone-900">{r.formula}</p>}
+              {isOpen && <p className="mt-2 rounded-xl bg-hi/60 p-3 text-[15px] leading-relaxed text-stone-900">{r.formula}</p>}
             </li>
           )
         })}

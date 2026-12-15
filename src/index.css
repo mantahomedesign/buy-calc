@@ -2,8 +2,20 @@
 
 @theme {
   --font-sans: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
-  --color-ox: #a3402a;
-  --color-hi: #ffd21f;
+  /* โทนสีเดียวกับเว็บ company profile (89 Millions Home) */
+  --color-gold: #a8834a;
+  --color-ox: #8a6a38; /* ทองเข้ม สำหรับตัวหนังสือบนพื้นขาว */
+  --color-hi: #e9dcc4; /* ทองอ่อน */
+  --color-stone-50: #f5f4f1;
+  --color-stone-100: #ece9e2;
+  --color-stone-200: #e3dfd7;
+  --color-stone-300: #d6d1c7;
+  --color-stone-400: #b9b2a5;
+  --color-stone-500: #7d776c;
+  --color-stone-600: #6b665d;
+  --color-stone-700: #4a463f;
+  --color-stone-800: #2c2924;
+  --color-stone-900: #1d1b18;
 }
 
 html {
@@ -23,7 +35,7 @@ button:disabled {
   opacity: 0.45;
 }
 :focus-visible {
-  outline: 3px solid var(--color-hi);
+  outline: 3px solid var(--color-gold);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
